@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+  </head>
+  <body>
+    <form name="register" id="formal" onsubmit="validateform()">
+      Name: <input type="text" name="fname" id="fname">
+      <input type="submit" value="Submit"/>
+      <p id="message"></p>
+    </form>
+    
+    <p>Enter a number then click ok.</p>
+    <input type="number" name="num" id="num" min="10" max="100"/>
+    <button type="button" onclick="myfunction()">Click</button>
+    <p id="demo"></p>
+    
+      <script>
+        function validateform(){
+          var x=document.forms["register"]["fname"].value;
+          if(x===""){
+            alert("Please enter the name")
+            return
+          }
+          else{
+            document.write("Welcome! " +x)
+          }
+        
+        }
+        
+        function myfunction(){
+          var inputnumber=document.getElementById("num");
+          if(!inputnumber.checkValidity()){
+            document.getElementById("demo").innerHTML=inputnumber.validationMessage;
+          }
+          else{
+            document.getElementById("demo").innerHTML="Okay!"
+          }
+        }
+        
+      </script>
+  </body>
+</html>
